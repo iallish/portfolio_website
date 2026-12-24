@@ -19,9 +19,9 @@ const archivo = Archivo({
 
 export const metadata = {
   metadataBase: new URL("https://ianallish.com"),
-  title: "Ian Allish | MSBA & AI Candidate • Aerospace Engineer • Web Developer",
+  title: "Ian Allish | Business Analytics & AI",
   description:
-    "Portfolio of Ian Allish - Master of Science in Business Analytics and AI candidate at the University of Tennessee (Haslam College of Business), Aerospace Engineering B.S. graduate, and Full Stack Developer.",
+    "Explore Ian Allish’s analytics work, from reducing repair turnaround by 60% to investigating hotel cancellations and building retail data pipelines.",
 };
 
 export default function RootLayout({
@@ -30,7 +30,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" {...mantineHtmlProps} className={`${inter.variable} ${archivo.variable}`}>
+    <html
+      lang="en"
+      {...mantineHtmlProps}
+      className={`${inter.variable} ${archivo.variable}`}
+    >
       <head>
         <ColorSchemeScript defaultColorScheme="auto" />
       </head>

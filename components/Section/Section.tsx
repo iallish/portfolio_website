@@ -31,6 +31,17 @@ export function Section({
     >
       <Container size="lg" ref={revealRef} className="fadeInUp">
         <Title order={2} className={classes.sectionTitle}>
+          <span aria-hidden="true" className={classes.index}>
+            {
+              {
+                projects: "01",
+                experience: "02",
+                skills: "03",
+                education: "04",
+                contact: "05",
+              }[id]
+            }
+          </span>
           {title}
         </Title>
         {intro && (

@@ -1,6 +1,6 @@
 "use client";
 
-import { Text, Title } from "@mantine/core";
+import { Anchor, Text, Title } from "@mantine/core";
 import { skillGroups } from "@/lib/data";
 import { Section } from "@/components/Section/Section";
 import classes from "@/app/home.module.css";
@@ -15,7 +15,15 @@ export function SkillsTabs() {
               {group.title}
             </Title>
             <Text component="dd" m={0} className={classes.prose}>
-              {group.skills.join(", ")}
+              {group.skills.join(" · ")}
+              <Anchor
+                display="block"
+                size="sm"
+                className={classes.link}
+                href={`#${group.example.id}`}
+              >
+                {group.example.title} ↑
+              </Anchor>
             </Text>
           </div>
         ))}
