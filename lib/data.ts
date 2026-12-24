@@ -64,9 +64,9 @@ export const experiences: Experience[] = [
     organization: "University of Tennessee — Haslam College of Business",
     websiteUrl: "https://haslam.utk.edu/business-analytics-statistics/",
     location: "Knoxville, TN",
-    period: "Aug 2026 – Present",
+    period: "Aug 2026 – Dec 2026",
     description:
-      "I help honors students interpret statistical results and explain their reasoning in introductory statistics.",
+      "I guided honors students through coding exercises and helped them interpret their statistical results. I also worked with faculty to design grading rubrics and gave students feedback on labs, assignments and exams.",
     tags: [
       "STAT 207",
       "Statistical Analysis",
@@ -82,7 +82,7 @@ export const experiences: Experience[] = [
     location: "Knoxville, TN",
     period: "Aug 2021 – June 2026",
     description:
-      "I used logs and hardware telemetry to trace faults, identify delays and shorten repair times while protecting client data.",
+      "I used diagnostic logs and hardware tests to pinpoint computer failures and explain repair options to clients. I streamlined hardware testing and cut average repair time from 4.0 to 1.6 days.",
     results: [{ value: "3,000+", label: "clients served each year" }],
     tags: [
       "Diagnostic Telemetry",
@@ -100,7 +100,7 @@ export const experiences: Experience[] = [
     location: "Knoxville, TN",
     period: "Aug 2024 – Dec 2025",
     description:
-      "I taught adults how to spot fraud, protect personal information and set up multi-factor authentication.",
+      "I designed and led workshops where adults practiced spotting online scams and setting up multi-factor authentication on their devices. The goal was to help participants use online services independently.",
     tags: [
       "Technical Instruction",
       "Data Privacy",
@@ -115,7 +115,7 @@ export const experiences: Experience[] = [
     location: "Tullahoma, TN",
     period: "June 2018 – Aug 2018",
     description:
-      "I validated experimental data and compared how changes in flow plate geometry affected pressure drop, current density and mass transport.",
+      "I compared conventionally manufactured and 3D-printed flow plates. I checked test data across successive prototypes and used pressure drop and current density measurements to identify flow problems the team could address in the next design.",
     tags: [
       "Additive Manufacturing",
       "Fluid Mechanics",
@@ -136,7 +136,7 @@ export const education: Education[] = [
     location: "Knoxville, TN",
     period: "Expected May 2027",
     description:
-      "Machine learning, predictive modeling, data engineering and business intelligence.",
+      "At Haslam, I study deep learning, natural language processing and generative AI. Through team case studies, I practice turning analysis into business recommendations and explaining the evidence behind them. In my final semester, I’ll work with a team to solve a problem for an industry partner and present our findings to company executives.",
   },
   {
     degree: "Bachelor of Science in Aerospace Engineering",
@@ -145,7 +145,7 @@ export const education: Education[] = [
     location: "Knoxville, TN",
     period: "Dec 2021",
     description:
-      "Aerodynamics, thermodynamics, numerical simulation and computer-aided design.",
+      "I studied aerodynamics, thermodynamics and numerical simulation, and used SOLIDWORKS for 3D design. During my internship at the UT Space Institute, I applied fluid mechanics to compare how well different flow plate designs performed.",
     activities: [
       "Tickle College Engineering Mentor (2019–2020)",
       "AIAA Member (2017–2023)",
@@ -210,9 +210,7 @@ export const svhnProject: Project = {
     "Accuracy fell to 34.9% on the 146 four-digit numbers. For an automated workflow, I’d flag longer numbers for review.",
   tags: ["Python", "TensorFlow", "Keras", "Computer vision"],
   liveUrl: "/projects/svhn/slides.html",
-  liveLabel: "View animated slides",
-  codeNote:
-    "I presented slides 5–8 on image preparation, model architecture, training speed and test results.",
+  liveLabel: "View animated slides"
 };
 
 export const clientProject: Project = {

@@ -40,5 +40,12 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# Local tools and credentials
+/.agents/
+/.codex/
+/.aws/
 AGENTS.md
+
+# Coursework sources (the hosted assets live in public/projects/)
 courses.md
+/Project 3/
