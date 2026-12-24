@@ -5,7 +5,7 @@
   --mantine-color-text: #1c1916;
   --mantine-color-default-border: #ddd7ce;
   --surface-tint: #f3eee6;
-  --accent-text: var(--mantine-color-tennesseeOrange-8);
+  --accent-text: var(--mantine-color-tennesseeOrange-9);
   --mantine-color-dimmed: #5c554d;
 }
 
@@ -60,4 +60,12 @@ h3 {
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation-duration: 0.25s;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+article[id] {
+  scroll-margin-top: 80px;
 }

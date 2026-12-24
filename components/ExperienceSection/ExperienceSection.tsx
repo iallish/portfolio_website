@@ -9,7 +9,10 @@ export default function ExperienceSection() {
   return (
     <Section id="experience" title="Experience" tone="tint">
       {experiences.map((exp) => (
-        <article key={exp.role} className={classes.row}>
+        <article
+          key={exp.role}
+          className={`${classes.row} ${classes.timeline}`}
+        >
           <div>
             <Text fw={600}>{exp.period}</Text>
             <Text size="sm" c="dimmed">
@@ -42,9 +45,6 @@ export default function ExperienceSection() {
             )}
             <Text mt="sm" className={classes.prose}>
               {exp.description}
-            </Text>
-            <Text size="sm" c="dimmed" mt="sm">
-              {exp.tags.join(" · ")}
             </Text>
           </div>
         </article>

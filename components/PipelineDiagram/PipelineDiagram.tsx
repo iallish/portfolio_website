@@ -1,28 +1,52 @@
-import { Text } from "@mantine/core";
+"use client";
+import {
+  IconDatabase,
+  IconGitMerge,
+  IconCloudRain,
+  IconChartBar,
+} from "@tabler/icons-react";
 import classes from "@/app/home.module.css";
 
 const steps = [
-  { title: "Ingest", detail: "Daily retail sales" },
-  { title: "Match", detail: "Fuzzy matching across product catalogs" },
-  { title: "Enrich", detail: "Open-Meteo weather data, joined in SQL" },
-  { title: "Analyze", detail: "Weather-sensitive inventory and promotions" },
+  {
+    title: "Ingest",
+    icon: IconDatabase,
+    detail:
+      "Collect daily sales records on an automated schedule with GitHub Actions.",
+  },
+  {
+    title: "Match",
+    icon: IconGitMerge,
+    detail:
+      "Use fuzzy matching to connect products whose names changed during catalog migration.",
+  },
+  {
+    title: "Enrich",
+    icon: IconCloudRain,
+    detail:
+      "Fetch weather observations from Open-Meteo and join them to sales records in SQL.",
+  },
+  {
+    title: "Analyze",
+    icon: IconChartBar,
+    detail:
+      "Compare sales across weather conditions to identify candidates for seasonal promotions.",
+  },
 ];
 
 export function PipelineDiagram() {
   return (
-    <div className={`${classes.media} ${classes.pipeline}`}>
-      <ol className={classes.pipelineSteps} aria-label="Pipeline stages">
-        {steps.map((step) => (
-          <li key={step.title} className={classes.pipelineStep}>
-            <Text fw={700} lh={1.35}>
-              {step.title}
-            </Text>
-            <Text size="sm" c="dimmed" lh={1.4}>
-              {step.detail}
-            </Text>
-          </li>
-        ))}
-      </ol>
+    <div className={classes.pipeline}>
+      <div className={classes.label}>Daily sales pipeline</div>
+      {steps.map(({ title, icon: Icon, detail }, index) => (
+        <details name="pipeline" key={title} open={index === 1}>
+          <summary>
+            <Icon size={21} />
+            {title}
+          </summary>
+          <p>{detail}</p>
+        </details>
+      ))}
     </div>
   );
 }

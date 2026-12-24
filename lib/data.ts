@@ -26,13 +26,17 @@ export interface Education {
 }
 
 export interface Project {
+  id: string;
+  question?: string;
+  finding?: string;
+  highlights?: { month: string; label: string; x: number; y: number }[];
   title: string;
   context: string;
   description: string;
   tags: string[];
   image?: { src: string; alt: string };
-  /** Closer crop that stays readable at phone width */
-  phoneImage?: { src: string; alt: string };
+  /** Original chart used for interactive annotations */
+  chartImage?: { src: string; alt: string };
   liveUrl?: string;
   liveLabel?: string;
   githubUrl?: string;
@@ -43,6 +47,7 @@ export interface Project {
 export interface SkillGroup {
   title: string;
   skills: string[];
+  example: { id: string; title: string };
 }
 
 // ---------- Contact ----------
@@ -61,7 +66,7 @@ export const experiences: Experience[] = [
     location: "Knoxville, TN",
     period: "Aug 2026 – Present",
     description:
-      "Supporting Honors Introduction to Statistics in the Department of Business Analytics and Statistics: facilitating instruction, mentoring undergraduates in quantitative problem-solving, and reinforcing core analytics principles.",
+      "I help honors students interpret statistical results and explain their reasoning in introductory statistics.",
     tags: [
       "STAT 207",
       "Statistical Analysis",
@@ -77,11 +82,8 @@ export const experiences: Experience[] = [
     location: "Knoxville, TN",
     period: "Aug 2021 – June 2026",
     description:
-      "Interpreted diagnostic logs, system performance metrics, and hardware telemetry for clients. Performed root-cause analysis on hardware and software failures while maintaining compliance with strict data privacy standards. Cut average repair turnaround by identifying bottlenecks and optimizing diagnostic workflows.",
-    results: [
-      { value: "60%", label: "faster turnaround, from 4.0 to 1.6 days" },
-      { value: "3,000+", label: "clients served each year" },
-    ],
+      "I used logs and hardware telemetry to trace faults, identify delays and shorten repair times while protecting client data.",
+    results: [{ value: "3,000+", label: "clients served each year" }],
     tags: [
       "Diagnostic Telemetry",
       "Root-Cause Analysis",
@@ -90,6 +92,7 @@ export const experiences: Experience[] = [
     ],
   },
   {
+    results: [{ value: "60+", label: "adult learners" }],
     role: "Volunteer TechSmart Instructor",
     organization: "Knoxville-Knox County CAC",
     websiteUrl:
@@ -97,7 +100,7 @@ export const experiences: Experience[] = [
     location: "Knoxville, TN",
     period: "Aug 2024 – Dec 2025",
     description:
-      "Delivered digital literacy and digital security instruction to over 60 adult learners. Taught practical concepts including secure personal data management, multi-factor account authentication, and fraud prevention practices.",
+      "I taught adults how to spot fraud, protect personal information and set up multi-factor authentication.",
     tags: [
       "Technical Instruction",
       "Data Privacy",
@@ -112,7 +115,7 @@ export const experiences: Experience[] = [
     location: "Tullahoma, TN",
     period: "June 2018 – Aug 2018",
     description:
-      "Collaborated with a multidisciplinary research team evaluating additive manufacturing constraints using experimental test data. Conducted comparative analysis of flow plate geometries (evaluating pressure drop, current density, and mass transport efficiency) and validated experimental datasets across prototype iterations.",
+      "I validated experimental data and compared how changes in flow plate geometry affected pressure drop, current density and mass transport.",
     tags: [
       "Additive Manufacturing",
       "Fluid Mechanics",
@@ -133,7 +136,7 @@ export const education: Education[] = [
     location: "Knoxville, TN",
     period: "Expected May 2027",
     description:
-      "Rigorous graduate curriculum focused on machine learning, predictive modeling, data pipelines, business intelligence, and quantitative decision systems.",
+      "Machine learning, predictive modeling, data engineering and business intelligence.",
   },
   {
     degree: "Bachelor of Science in Aerospace Engineering",
@@ -142,7 +145,7 @@ export const education: Education[] = [
     location: "Knoxville, TN",
     period: "Dec 2021",
     description:
-      "Comprehensive engineering foundation in aerodynamics, thermodynamics, numerical simulation methods, SOLIDWORKS CAD modeling, and computational problem solving.",
+      "Aerodynamics, thermodynamics, numerical simulation and computer-aided design.",
     activities: [
       "Tickle College Engineering Mentor (2019–2020)",
       "AIAA Member (2017–2023)",
@@ -153,16 +156,25 @@ export const education: Education[] = [
 // ---------- Projects ----------
 
 export const featuredProject: Project = {
+  id: "hotel",
+  question: "When are hotel guests most likely to cancel?",
+  finding:
+    "In this dashboard view, bookings for April had the highest cancellation rate and November the lowest. I’d compare the mix of customer segments before changing a cancellation policy.",
+  // Percent coordinates of the markers in the original chart screenshot.
+  highlights: [
+    { month: "April", label: "Highest rate", x: 36.9, y: 25.1 },
+    { month: "November", label: "Lowest rate", x: 85.2, y: 57.5 },
+  ],
   title: "Hotel Booking Cancellation Explorer",
   context: "BZAN 532: Communication and Storytelling with Data · Summer 2026",
   description:
-    "An interactive R Shiny dashboard that helps hospitality managers see why bookings get cancelled. Filters for lead time, pricing, and customer segment show where the risk sits and where revenue can be protected.",
+    "I built an R Shiny dashboard so hotel managers can compare cancellation rates by arrival month, booking lead time, price and customer segment.",
   tags: ["R", "R Shiny", "dplyr", "Data Visualization", "EDA"],
   image: {
     src: "/projects/hotel-dashboard-overview.webp",
     alt: "Dashboard with booking filters, summary figures, and charts of bookings and cancellation rate by month",
   },
-  phoneImage: {
+  chartImage: {
     src: "/projects/hotel-dashboard-chart.webp",
     alt: "Line chart from the dashboard showing cancellation rate by arrival month, highest in April and lowest in November",
   },
@@ -175,10 +187,12 @@ export const featuredProject: Project = {
 
 // Shown with a pipeline diagram in place of a screenshot.
 export const pipelineProject: Project = {
+  id: "retail",
+  question: "How does weather affect what shoppers buy?",
   title: "Retail Sales & Weather Pipeline",
   context: "BZAN 545: Data Engineering for Business · Summer 2026",
   description:
-    "An automated ETL pipeline that ingests daily retail sales, resolves product catalog migrations with fuzzy matching, and adds Open-Meteo weather data in SQL to identify weather-sensitive inventory and better-timed promotions.",
+    "I built an automated pipeline that matches products across catalog changes and joins daily sales with local weather records. Retailers can use it to investigate which items to stock or promote as conditions change.",
   tags: ["Python", "SQL", "REST APIs", "GitHub Actions"],
   courseUrl:
     "https://catalog.utk.edu/preview_course_nopop.php?catoid=57&coid=377846&",
@@ -186,6 +200,7 @@ export const pipelineProject: Project = {
 };
 
 export const clientProject: Project = {
+  id: "client",
   title: "Trevan Seay Portfolio",
   context: "Client website",
   description:
@@ -207,40 +222,40 @@ export const PORTFOLIO_REPO_URL =
 
 export const skillGroups: SkillGroup[] = [
   {
-    title: "Analytics & machine learning",
+    title: "Analysis & visualization",
     skills: [
-      "Python (Pandas, Pyomo)",
-      "R and R Shiny",
-      "SQL",
-      "Tableau and Power BI",
-      "PyTorch and TensorFlow",
-      "predictive modeling",
-      "statistical inference",
-      "advanced Excel",
+      "R",
+      "Shiny",
+      "Tableau",
+      "Power BI",
+      "Excel",
+      "Statistical inference",
     ],
+    example: featuredProject,
   },
   {
-    title: "Web & software",
-    skills: [
-      "TypeScript and JavaScript",
-      "Next.js and React",
-      "Mantine UI",
-      "HTML and CSS Modules",
-      "REST APIs",
-      "Cloudinary",
-      "C++",
-    ],
+    title: "Data engineering",
+    skills: ["Python", "Pandas", "SQL", "REST APIs", "GitHub Actions"],
+    example: pipelineProject,
   },
   {
-    title: "Engineering & diagnostics",
+    title: "Machine learning & optimization",
+    skills: ["Predictive modeling", "PyTorch", "TensorFlow", "Pyomo"],
+    example: { id: "education", title: "Graduate studies" },
+  },
+  {
+    title: "Web development",
+    skills: ["TypeScript", "Next.js", "React", "Mantine", "Cloudinary"],
+    example: clientProject,
+  },
+  {
+    title: "Engineering & modeling",
     skills: [
       "MATLAB",
-      "SOLIDWORKS CAD",
-      "computational simulation",
-      "experimental data validation",
-      "additive manufacturing analysis",
-      "fluid mechanics and thermodynamics",
-      "workflow optimization",
+      "SOLIDWORKS",
+      "Simulation",
+      "Experimental data validation",
     ],
+    example: { id: "experience", title: "Research and diagnostics" },
   },
 ];

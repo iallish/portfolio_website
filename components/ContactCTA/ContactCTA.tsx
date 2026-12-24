@@ -21,7 +21,7 @@ export default function ContactCTA() {
       id="contact"
       tone="accent"
       title="Get in touch"
-      intro="Whether you want to talk analytics and AI, web development, or just connect, my inbox is always open."
+      intro="Hiring for an analytics role? I’d love to hear about the operational questions your team is working on."
     >
       <Group gap="sm">
         <Button
