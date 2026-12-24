@@ -5,9 +5,8 @@
   z-index: 100;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  background-color: light-dark(rgba(255, 255, 255, 0.85), rgba(24, 24, 27, 0.85));
-  border-bottom: 1px solid light-dark(var(--mantine-color-gray-2), var(--mantine-color-dark-5));
-  transition: all 0.2s ease;
+  background-color: light-dark(rgba(252, 250, 247, 0.88), rgba(28, 25, 22, 0.88));
+  border-bottom: 1px solid var(--mantine-color-default-border);
 }
 
 .inner {
@@ -23,6 +22,8 @@
   gap: 10px;
   text-decoration: none;
   color: inherit;
+  font-family: var(--mantine-font-family-headings);
+  font-stretch: 112%;
   font-weight: 700;
   font-size: 1.15rem;
   letter-spacing: -0.02em;

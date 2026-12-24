@@ -1,197 +1,95 @@
 "use client";
 
 import {
+  ActionIcon,
   Box,
+  Button,
   Container,
   Grid,
-  Stack,
   Group,
-  Paper,
   Text,
   Title,
-  Badge,
-  Button,
-  ActionIcon,
 } from "@mantine/core";
 import {
-  IconBrandLinkedin,
   IconBrandGithub,
-  IconMail,
+  IconBrandLinkedin,
   IconFileText,
-  IconDownload,
 } from "@tabler/icons-react";
-import { useDisclosure } from "@mantine/hooks";
 import Image from "next/image";
-import { LINKEDIN_URL, GITHUB_URL, EMAIL } from "@/lib/data";
-import { ResumeModal } from "@/components/ResumeModal/ResumeModal";
+import { GITHUB_URL, LINKEDIN_URL } from "@/lib/data";
+import { ResumeButton } from "@/components/ResumeButton/ResumeButton";
 import classes from "@/app/home.module.css";
 
 export default function Hero() {
-  const [resumeOpened, { open: openResume, close: closeResume }] =
-    useDisclosure(false);
-
   return (
-    <Box py={{ base: 40, md: 70 }} style={{ position: "relative", zIndex: 10 }}>
-      {/* Subtle ambient background */}
-      <div className={classes.heroAmbient} />
-
-      {/* Built-in Resume Viewer Modal */}
-      <ResumeModal opened={resumeOpened} onClose={closeResume} />
-
+    <Box component="section" py={{ base: 40, md: 80 }}>
       <Container size="lg">
-        <Grid align="center" gap={{ base: "xl", md: 32 }}>
-          <Grid.Col span={{ base: 12, md: 7 }}>
-            <Stack gap="lg">
-              {/* Greeting */}
-              <div>
-                <Text size="lg" c="dimmed" fw={500} mb={4}>
-                  Hello, I&apos;m
-                </Text>
-                <Title
-                  order={1}
-                  size="h1"
-                  style={{
-                    fontSize: "clamp(2.75rem, 5.5vw, 4.25rem)",
-                    fontWeight: 900,
-                    lineHeight: 1.08,
-                    letterSpacing: "-0.035em",
-                  }}
-                >
-                  Ian Allish
-                </Title>
-                <Title
-                  order={2}
-                  size="h3"
-                  fw={700}
-                  mt="xs"
-                  style={{ letterSpacing: "-0.015em" }}
-                >
+        <Grid align="center" gap={{ base: 40, md: 48 }}>
+          <Grid.Col span={{ base: 12, sm: 8 }}>
+            <Title order={1} className={classes.heroName}>
+              Ian Allish
+            </Title>
+            <Text className={classes.heroStatement} mt="lg">
+              I turn messy operational data into decisions.
+            </Text>
+            <Text size="lg" c="dimmed" mt="md" maw={580} lh={1.65}>
+              I&apos;m a master&apos;s candidate in Business Analytics and AI at
+              the University of Tennessee, graduating May 2027. Before that: a
+              B.S. in aerospace engineering and five years of hands-on systems
+              diagnostics at Best Buy.
+            </Text>
 
-                  <Text component="span" c="tennesseeOrange" inherit>
-                    Business Analytics & AI
-                  </Text>
-                  {" • "}
-                  <Text component="span" c="tennesseeOrange" inherit>
-                    Aerospace Engineering
-                  </Text>
-                </Title>
-              </div>
-
-              <Text
-                size="lg"
-                c="dimmed"
-                style={{ maxWidth: 580, lineHeight: 1.65 }}
+            <Group gap="sm" mt="xl">
+              <Button component="a" href="#projects" size="md">
+                View projects
+              </Button>
+              <ResumeButton
+                variant="default"
+                size="md"
+                leftSection={<IconFileText size={18} />}
               >
-                Bridging analytical rigor, statistical modeling, and 5 years of
-                systems diagnostics with modern web craftsmanship in{" "}
-                <strong>TypeScript, Next.js, and Mantine</strong>.
-              </Text>
-
-              {/* Call-to-Action Buttons */}
-              <Group gap="md" pt="xs">
-                <Button
+                Resume
+              </ResumeButton>
+              <Group gap="xs" wrap="nowrap">
+                <ActionIcon
                   component="a"
                   href={LINKEDIN_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  size="lg"
-                  radius="md"
-                  color="blue"
-                  leftSection={<IconBrandLinkedin size={20} />}
-                  style={{
-                    boxShadow: "0 10px 20px -5px rgba(10, 102, 194, 0.4)",
-                    transition:
-                      "transform 150ms ease, box-shadow 150ms ease",
-                  }}
+                  variant="subtle"
+                  color="gray"
+                  size={42}
+                  aria-label="LinkedIn profile"
                 >
-                  Connect on LinkedIn
-                </Button>
-                <Button
-                  onClick={openResume}
-                  variant="default"
-                  size="lg"
-                  radius="md"
-                  leftSection={<IconFileText size={18} />}
-                  className={classes.glassCard}
-                >
-                  View Resume
-                </Button>
-              </Group>
-
-              {/* Social Quick Links */}
-              <Group gap="sm" pt="xs">
-                <Text size="sm" c="dimmed" fw={500}>
-                  Direct Channels:
-                </Text>
+                  <IconBrandLinkedin size={22} />
+                </ActionIcon>
                 <ActionIcon
                   component="a"
                   href={GITHUB_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   variant="subtle"
-                  size="lg"
                   color="gray"
-                  aria-label="GitHub Profile"
+                  size={42}
+                  aria-label="GitHub profile"
                 >
                   <IconBrandGithub size={22} />
                 </ActionIcon>
-                <ActionIcon
-                  component="a"
-                  href={`mailto:${EMAIL}`}
-                  variant="subtle"
-                  size="lg"
-                  color="gray"
-                  aria-label="Send Email"
-                >
-                  <IconMail size={22} />
-                </ActionIcon>
               </Group>
-            </Stack>
+            </Group>
           </Grid.Col>
 
-          {/* Right: Avatar Card */}
-          <Grid.Col span={{ base: 12, md: 5 }}>
-            <Box className={classes.flexCenter}>
-              <Box className={classes.avatarCard}>
-                <Paper
-                  radius="xl"
-                  p="sm"
-                  className={classes.glassCard}
-                  shadow="xl"
-                  style={{
-                    position: "relative",
-                    overflow: "hidden",
-                  }}
-                >
-                  <Box className={classes.avatarImageWrap}>
-                    <Image
-                      src="/IanAllish.jpg"
-                      alt="Ian Allish Headshot"
-                      fill
-                      preload={true}
-                      sizes="(max-width: 768px) 100vw, 340px"
-                      style={{ objectFit: "cover" }}
-                    />
-                  </Box>
-
-                  <Box mt="sm" p="xs">
-                    <Group justify="space-between" align="center">
-                      <div>
-                        <Text fw={700} size="sm">
-                          Ian Allish
-                        </Text>
-                        <Text size="xs" c="dimmed">
-                          University of Tennessee
-                        </Text>
-                      </div>
-                      <Badge variant="light" color="tennesseeOrange" size="sm">
-                        Haslam &apos;27 • Tickle &apos;21
-                      </Badge>
-                    </Group>
-                  </Box>
-                </Paper>
-              </Box>
-            </Box>
+          <Grid.Col span={{ base: 12, sm: 4 }}>
+            <div className={classes.portrait}>
+              <Image
+                src="/IanAllish.jpg"
+                alt="Ian Allish"
+                fill
+                preload
+                sizes="(max-width: 768px) 280px, 360px"
+                style={{ objectFit: "cover" }}
+              />
+            </div>
           </Grid.Col>
         </Grid>
       </Container>
