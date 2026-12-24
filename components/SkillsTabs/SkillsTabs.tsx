@@ -22,8 +22,7 @@ export function SkillsTabs() {
                 className={classes.link}
                 href={`#${group.example.id}`}
               >
-                {group.example.title}{" "}
-                {group.example.id === "education" ? "↓" : "↑"}
+                {group.example.title} ↑
               </Anchor>
             </Text>
           </div>

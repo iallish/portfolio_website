@@ -8,6 +8,7 @@ import {
   clientProject,
   featuredProject,
   pipelineProject,
+  svhnProject,
   PORTFOLIO_REPO_URL,
   type Project,
 } from "@/lib/data";
@@ -50,6 +51,52 @@ function HotelChart() {
         <button aria-pressed={!selected} onClick={() => setMonth("overview")}>
           Dashboard
         </button>
+      </figcaption>
+    </figure>
+  );
+}
+
+const predictions = [
+  {
+    label: "Correct predictions",
+    image: "/projects/svhn/correct.png",
+    caption:
+      "The model read all 18 examples correctly, including 840 in the top right.",
+  },
+  {
+    label: "Errors",
+    image: "/projects/svhn/errors.png",
+    caption:
+      "The model added a digit to 10, reading it as 110, and dropped the last digit of 168.",
+  },
+];
+
+function PredictionExamples() {
+  const [selected, setSelected] = useState(0);
+  const example = predictions[selected];
+  return (
+    <figure className={classes.chart}>
+      <Image
+        src={example.image}
+        alt={`18 test photos with the actual and predicted house numbers. ${example.label}.`}
+        width={1800}
+        height={975}
+        sizes="(max-width: 992px) 100vw, 610px"
+        style={{ width: "100%", height: "auto", display: "block" }}
+      />
+      <figcaption>
+        {predictions.map(({ label }, index) => (
+          <button
+            key={label}
+            aria-pressed={selected === index}
+            onClick={() => setSelected(index)}
+          >
+            {label}
+          </button>
+        ))}
+        <Text size="sm" aria-live="polite" w="100%" mt="xs">
+          {example.caption}
+        </Text>
       </figcaption>
     </figure>
   );
@@ -125,6 +172,10 @@ export default function ProjectsGrid() {
       <article id={pipelineProject.id} className={classes.featured}>
         <PipelineDiagram />
         <ProjectDetails project={pipelineProject} />
+      </article>
+      <article id={svhnProject.id} className={classes.featured}>
+        <PredictionExamples />
+        <ProjectDetails project={svhnProject} />
       </article>
       <article id={clientProject.id} className={classes.featured}>
         {clientProject.image && (

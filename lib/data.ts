@@ -199,6 +199,22 @@ export const pipelineProject: Project = {
   codeNote: "Code available upon request",
 };
 
+export const svhnProject: Project = {
+  id: "svhn",
+  title: "Street View House Numbers",
+  question: "Can a neural network read an entire house number?",
+  context: "BZAN 554 · Deep Learning · Group 6",
+  description:
+    "Our team trained a neural network with eight convolutional layers on cropped street photos. It read 11,812 of 13,068 test numbers exactly right (90.4%). A single wrong digit counted as a miss.",
+  finding:
+    "Accuracy fell to 34.9% on the 146 four-digit numbers. For an automated workflow, I’d flag longer numbers for review.",
+  tags: ["Python", "TensorFlow", "Keras", "Computer vision"],
+  liveUrl: "/projects/svhn/slides.html",
+  liveLabel: "View animated slides",
+  codeNote:
+    "I presented slides 5–8 on image preparation, model architecture, training speed and test results.",
+};
+
 export const clientProject: Project = {
   id: "client",
   title: "Trevan Seay Portfolio",
@@ -241,7 +257,7 @@ export const skillGroups: SkillGroup[] = [
   {
     title: "Machine learning & optimization",
     skills: ["Predictive modeling", "PyTorch", "TensorFlow", "Pyomo"],
-    example: { id: "education", title: "Graduate studies" },
+    example: svhnProject,
   },
   {
     title: "Web development",
