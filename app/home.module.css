@@ -1,85 +1,243 @@
-/* ============================================================
-   Home Page Styles
-   ============================================================ */
-
-/* Glass morphism card — shared surface treatment */
-.glassCard {
-  background-color: light-dark(rgba(255, 255, 255, 0.75), rgba(24, 24, 27, 0.65));
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid light-dark(rgba(229, 231, 235, 0.8), rgba(255, 255, 255, 0.08));
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.25s ease;
-}
-
-.glassCard:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 30px -10px light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.4));
-}
-
-/* Hero section subtle ambient texture */
-.heroAmbient {
-  position: absolute;
-  top: -60px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 700px;
-  height: 500px;
-  background: radial-gradient(
-    ellipse,
-    light-dark(rgba(255, 130, 0, 0.06), rgba(255, 130, 0, 0.08)) 0%,
-    transparent 70%
-  );
-  pointer-events: none;
-  filter: blur(80px);
-  z-index: 0;
-}
-
-/* Section anchor offset for sticky navbar */
+/* Offset section anchors for the sticky navbar */
 .sectionAnchor {
-  scroll-margin-top: 80px;
+  scroll-margin-top: 64px;
 }
 
-/* Avatar card container */
-.avatarCard {
-  position: relative;
-  width: 100%;
-  max-width: 340px;
-}
+/* ---------- Section backgrounds ---------- */
 
-.avatarImageWrap {
-  border-radius: calc(var(--mantine-radius-xl) - 6px);
-  overflow: hidden;
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  position: relative;
-}
+.section {
+  padding: 72px 0;
 
-/* Flex layout helpers (replacing Tailwind utils) */
-.flexCenter {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+  @media (max-width: $mantine-breakpoint-md) {
+    padding: 48px 0;
+  }
 
-.flexEnd {
-  display: flex;
-  justify-content: flex-end;
-}
+  &[data-tone="tint"] {
+    background-color: var(--surface-tint);
+  }
 
-@media (max-width: 62em) {
-  .flexEnd {
-    justify-content: center;
+  /* Same bright orange in both color schemes, always with dark text */
+  &[data-tone="accent"] {
+    background-color: var(--mantine-color-tennesseeOrange-5);
+    color: #1c1916;
   }
 }
 
-/* Project / Experience card hover lift */
-.liftOnHover {
-  transition: transform 200ms ease, box-shadow 200ms ease;
+/* ---------- Shared text ---------- */
+
+.sectionTitle {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  text-wrap: balance;
 }
 
-.liftOnHover:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 24px -8px light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.4));
+.prose {
+  max-width: 680px;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.link {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+/* ---------- Hero ---------- */
+
+.heroName {
+  font-size: clamp(3rem, 7vw, 5rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.heroStatement {
+  font-family: var(--mantine-font-family-headings);
+  font-stretch: 108%;
+  font-size: clamp(1.5rem, 3vw, 2.125rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  max-width: 18em;
+  text-wrap: balance;
+}
+
+.portrait {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  aspect-ratio: 4 / 5;
+  margin-left: auto;
+  border-radius: var(--mantine-radius-lg);
+  overflow: hidden;
+
+  @media (max-width: $mantine-breakpoint-sm) {
+    max-width: 280px;
+    margin-left: 0;
+  }
+}
+
+/* ---------- Projects ---------- */
+
+.featured {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 48px;
+  align-items: center;
+
+  @media (max-width: $mantine-breakpoint-md) {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+.media {
+  display: block;
+  position: relative;
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-lg);
+  overflow: hidden;
+}
+
+.mediaImage {
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project:has(a[data-live]:hover) .mediaImage {
+  transform: scale(1.025);
+}
+
+.wideOnly {
+  @media (max-width: $mantine-breakpoint-xs) {
+    display: none;
+  }
+}
+
+.phoneOnly {
+  @media (min-width: $mantine-breakpoint-xs) {
+    display: none;
+  }
+}
+
+.arrow {
+  transition: transform 0.2s ease;
+
+  a:hover > * > &,
+  a:hover > * > * > & {
+    transform: translate(2px, -2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mediaImage,
+  .arrow {
+    transition: none;
+  }
+}
+
+/* ---------- Pipeline diagram ---------- */
+
+.pipeline {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px clamp(16px, 5%, 32px);
+  background-color: var(--surface-tint);
+  /* Lets the box grow past 16:10 instead of clipping when it gets narrow */
+  overflow: visible;
+}
+
+.pipelineSteps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pipelineStep {
+  position: relative;
+  padding: 0 0 18px 28px;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 5px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--mantine-color-tennesseeOrange-5);
+  }
+
+  &:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 21px;
+    bottom: -1px;
+    width: 2px;
+    background-color: light-dark(#cbc3b8, var(--mantine-color-dark-3));
+  }
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+}
+
+/* ---------- Experience & education rows ---------- */
+
+.row {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 32px;
+  padding: 32px 0;
+  border-top: 1px solid var(--mantine-color-default-border);
+
+  @media (max-width: $mantine-breakpoint-sm) {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+.resultValue {
+  font-family: var(--mantine-font-family-headings);
+  font-stretch: 112%;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--accent-text);
+}
+
+/* ---------- Skills ---------- */
+
+.skills {
+  margin: 0;
+}
+
+.skillRow {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 32px;
+  padding: 20px 0;
+  border-top: 1px solid var(--mantine-color-default-border);
+
+  @media (max-width: $mantine-breakpoint-sm) {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+
+/* ---------- Contact band ---------- */
+
+.contactSecondary {
+  --button-bg: transparent;
+  --button-hover: rgba(28, 25, 22, 0.1);
+  --button-color: #1c1916;
+  --button-bd: 1px solid rgba(28, 25, 22, 0.55);
 }

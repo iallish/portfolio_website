@@ -1,48 +1,43 @@
 "use client";
 
-import { ActionIcon, Tooltip, useMantineColorScheme, useComputedColorScheme } from "@mantine/core";
-import { IconSun, IconMoon } from "@tabler/icons-react";
-import { useEffect, useState } from "react";
+import {
+  ActionIcon,
+  Box,
+  useComputedColorScheme,
+  useMantineColorScheme,
+} from "@mantine/core";
+import { IconMoon, IconSun } from "@tabler/icons-react";
 
 export function ThemeToggle() {
   const { setColorScheme } = useMantineColorScheme();
-  const computedColorScheme = useComputedColorScheme("dark", {
-    getInitialValueInEffect: true,
-  });
-  const [mounted, setMounted] = useState(false);
+  const computedColorScheme = useComputedColorScheme("light");
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const toggle = () => {
+    const apply = () =>
+      setColorScheme(computedColorScheme === "dark" ? "light" : "dark");
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
 
-  if (!mounted) {
-    return (
-      <ActionIcon variant="default" size="lg" aria-label="Toggle color scheme" radius="md" style={{ opacity: 0 }}>
-        <IconMoon size={20} />
-      </ActionIcon>
-    );
-  }
+    if (reduceMotion || !document.startViewTransition) apply();
+    else document.startViewTransition(apply);
+  };
 
-  const isDark = computedColorScheme === "dark";
-
+  // Both icons render and CSS hides one, so server and client markup match.
   return (
-    <Tooltip label={isDark ? "Switch to light mode" : "Switch to dark mode"} withArrow position="bottom">
-      <ActionIcon
-        onClick={() => setColorScheme(isDark ? "light" : "dark")}
-        variant="default"
-        size="lg"
-        radius="md"
-        aria-label="Toggle color scheme"
-        style={{
-          transition: "transform 150ms ease, background-color 150ms ease",
-        }}
-      >
-        {isDark ? (
-          <IconSun size={20} color="var(--mantine-color-tennesseeOrange-5)" stroke={1.75} />
-        ) : (
-          <IconMoon size={20} color="var(--mantine-color-indigo-6)" stroke={1.75} />
-        )}
-      </ActionIcon>
-    </Tooltip>
+    <ActionIcon
+      onClick={toggle}
+      variant="subtle"
+      color="gray"
+      size="lg"
+      aria-label="Toggle color scheme"
+    >
+      <Box component="span" lightHidden lh={0}>
+        <IconSun size={20} stroke={1.75} />
+      </Box>
+      <Box component="span" darkHidden lh={0}>
+        <IconMoon size={20} stroke={1.75} />
+      </Box>
+    </ActionIcon>
   );
 }

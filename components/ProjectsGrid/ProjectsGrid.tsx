@@ -1,337 +1,142 @@
 "use client";
 
+import { Anchor, Button, Group, SimpleGrid, Stack, Text, Title } from "@mantine/core";
+import { IconArrowUpRight } from "@tabler/icons-react";
+import Image from "next/image";
 import {
-  Badge,
-  Box,
-  Button,
-  Card,
-  Container,
-  Group,
-  SimpleGrid,
-  Stack,
-  Text,
-  ThemeIcon,
-  Title,
-} from "@mantine/core";
-import {
-  IconCode,
-  IconBrandGithub,
-  IconBriefcase,
-  IconExternalLink,
-  IconChartCovariate,
-  IconBrandPython,
-  IconBrandNextjs,
-} from "@tabler/icons-react";
-import { projectsData, GITHUB_URL, msbaiProjects } from "@/lib/data";
-import { useScrollReveal } from "@/lib/useScrollReveal";
+  clientProject,
+  featuredProject,
+  pipelineProject,
+  PORTFOLIO_REPO_URL,
+  type Project,
+} from "@/lib/data";
+import { PipelineDiagram } from "@/components/PipelineDiagram/PipelineDiagram";
+import { Section } from "@/components/Section/Section";
 import classes from "@/app/home.module.css";
 
-const iconMap: Record<string, React.FC<{ size?: number }>> = {
-  briefcase: IconBriefcase,
-  chartCovariate: IconChartCovariate,
-  python: IconBrandPython,
-  code: IconCode,
-  nextjs: IconBrandNextjs,
-};
+function ProjectImage({ project, sizes }: { project: Project; sizes: string }) {
+  const { image, phoneImage, liveUrl } = project;
+  if (!image) return null;
+  return (
+    <a
+      href={liveUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={classes.media}
+      data-live
+    >
+      <Image
+        src={image.src}
+        alt={image.alt}
+        fill
+        sizes={sizes}
+        className={`${classes.mediaImage} ${phoneImage ? classes.wideOnly : ""}`}
+      />
+      {phoneImage && (
+        <Image
+          src={phoneImage.src}
+          alt={phoneImage.alt}
+          fill
+          sizes="100vw"
+          className={`${classes.mediaImage} ${classes.phoneOnly}`}
+        />
+      )}
+    </a>
+  );
+}
+
+function ProjectDetails({ project }: { project: Project }) {
+  return (
+    <Stack gap="sm" align="flex-start">
+      <div>
+        <Title order={3} fz={24} lh={1.25} style={{ letterSpacing: "-0.02em" }}>
+          {project.title}
+        </Title>
+        <Text size="sm" c="dimmed" mt={6}>
+          {project.context}
+        </Text>
+      </div>
+      <Text className={classes.prose}>{project.description}</Text>
+      <Text size="sm" c="dimmed">
+        {project.tags.join(" · ")}
+      </Text>
+      <Group gap="md" mt={4}>
+        {project.liveUrl && (
+          <Button
+            component="a"
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            variant="default"
+            data-live
+            rightSection={<IconArrowUpRight size={18} className={classes.arrow} />}
+          >
+            {project.liveLabel}
+          </Button>
+        )}
+        {project.courseUrl && (
+          <Anchor
+            href={project.courseUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            size="sm"
+            className={classes.link}
+          >
+            Course description
+          </Anchor>
+        )}
+      </Group>
+      {project.codeNote && (
+        <Text size="sm" c="dimmed">
+          {project.codeNote}
+        </Text>
+      )}
+    </Stack>
+  );
+}
 
 export default function ProjectsGrid() {
-  const revealRef = useScrollReveal();
-
   return (
-    <Box
-      id="projects"
-      ref={revealRef}
-      className={`${classes.sectionAnchor} fadeInUp`}
-      py={{ base: 40, md: 60 }}
-      style={{ position: "relative", zIndex: 10 }}
-    >
-      {/* MSBA + AI Projects Section */}
+    <Section id="projects" title="Projects">
+      <div className={`${classes.featured} ${classes.project}`}>
+        <ProjectImage
+          project={featuredProject}
+          sizes="(max-width: 992px) 100vw, 640px"
+        />
+        <ProjectDetails project={featuredProject} />
+      </div>
 
-      <Container size="xl">
-        <Stack gap="xl">
-          <div>
-            <Badge
-              variant="light"
-              color="tennesseeOrange"
-              size="md"
-              radius="sm"
-            >
-              MSBA + AI Class Projects
-            </Badge>
-            <Title order={2} size="h2" mt="xs" fw={800}>
-              MSBA + AI Projects & Implementations
-            </Title>
-            <Text c="dimmed" size="md" mt="xs">
-              Production web applications, interactive portfolios, and
-              analytical optimization pipelines.
-            </Text>
-          </div>
-          <SimpleGrid cols={{ base: 1, md: 2 }} spacing="lg">
-            {msbaiProjects.map((schoolProject, idx) => {
-              const IconComponent = iconMap[schoolProject.iconName];
-              return (
-                <Card
-                  key={idx}
-                  padding="xl"
-                  radius="md"
-                  className={`${classes.glassCard} ${classes.liftOnHover}`}
-                  style={{
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "space-between",
-                  }}
-                >
-                  <Stack gap="sm">
-                    <Group justify="space-between" align="center">
-                      <ThemeIcon
-                        variant="light"
-                        color="tennesseeOrange"
-                        size="lg"
-                        radius="md"
-                      >
-                        {IconComponent && <IconComponent size={20} />}
-                      </ThemeIcon>
-                      <Badge variant="filled" color="tennesseeOrange" size="xs">
-                        {schoolProject.highlight}
-                      </Badge>
-                    </Group>
-
-                    <Title order={3} size="h4" fw={700} mt="xs">
-                      {schoolProject.title}
-                    </Title>
-
-                    <Text size="sm" c="dimmed" style={{ lineHeight: 1.6 }}>
-                      {schoolProject.description}
-                    </Text>
-
-                    <Group gap={6} mt="xs">
-                      {schoolProject.tags.map((tag) => (
-                        <Badge
-                          key={tag}
-                          variant="outline"
-                          color="gray"
-                          size="xs"
-                          radius="xs"
-                          styles={{
-                            root: { textTransform: "none", fontWeight: 500 },
-                          }}
-                        >
-                          {tag}
-                        </Badge>
-                      ))}
-                    </Group>
-                  </Stack>
-
-                  <Group
-                    gap="xs"
-                    mt="xl"
-                    pt="sm"
-                    style={{
-                      borderTop:
-                        "1px solid var(--mantine-color-default-border)",
-                    }}
-                  >
-                    {schoolProject.courseUrl &&
-                      schoolProject.courseUrl !== "#" && (
-                        <Button
-                          component="a"
-                          href={schoolProject.courseUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          variant="subtle"
-                          size="xs"
-                          radius="md"
-                          rightSection={<IconExternalLink size={14} />}
-                        >
-                          View Course Description
-                        </Button>
-                      )}
-                    {schoolProject.liveUrl && schoolProject.liveUrl !== "#" && (
-                      <Button
-                        component="a"
-                        href={schoolProject.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        variant="subtle"
-                        size="xs"
-                        radius="md"
-                        rightSection={<IconExternalLink size={14} />}
-                      >
-                        Live Site
-                      </Button>
-                    )}
-                    {schoolProject.codeNote && (
-                      <Badge color="tennesseeOrange" size="md" radius="md">
-                        {schoolProject.codeNote}
-                      </Badge>
-                    )}
-                  </Group>
-                </Card>
-              );
-            })}
-          </SimpleGrid>
+      <SimpleGrid
+        cols={{ base: 1, sm: 2 }}
+        spacing={{ base: "lg", md: 48 }}
+        verticalSpacing={56}
+        mt={{ base: 56, md: 72 }}
+      >
+        <Stack gap="lg">
+          <PipelineDiagram />
+          <ProjectDetails project={pipelineProject} />
         </Stack>
-      </Container>
-
-      {/* Featured Projects Section */}
-      <Container size="xl" mt={{ base: 40, md: 60 }}>
-        <Stack gap="xl">
-          <Group justify="space-between" align="flex-end">
-            <div>
-              <Badge
-                variant="light"
-                color="tennesseeOrange"
-                size="md"
-                radius="sm"
-              >
-                Selected Work
-              </Badge>
-              <Title order={2} size="h2" mt="xs" fw={800}>
-                Featured Projects & Implementations
-              </Title>
-              <Text c="dimmed" size="md" mt="xs">
-                Production web applications, interactive portfolios, and
-                analytical optimization pipelines.
-              </Text>
-            </div>
-            <Button
-              component="a"
-              href={GITHUB_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              variant="subtle"
-              color="tennesseeOrange"
-              rightSection={<IconExternalLink size={16} />}
-              visibleFrom="sm"
-            >
-              GitHub Repositories
-            </Button>
-          </Group>
-
-          <SimpleGrid cols={{ base: 1, md: 2, lg: 3 }} spacing="lg">
-            {projectsData.map((project, idx) => {
-              const IconComponent = iconMap[project.iconName];
-              return (
-                <Card
-                  key={idx}
-                  padding="xl"
-                  radius="md"
-                  className={`${classes.glassCard} ${classes.liftOnHover}`}
-                  style={{
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "space-between",
-                  }}
-                >
-                  <Stack gap="sm">
-                    <Group justify="space-between" align="center">
-                      <ThemeIcon
-                        variant="light"
-                        color="tennesseeOrange"
-                        size="lg"
-                        radius="md"
-                      >
-                        {IconComponent && <IconComponent size={20} />}
-                      </ThemeIcon>
-                      <Badge
-                        variant="filled"
-                        color={project.featured ? "tennesseeOrange" : "gray"}
-                        c={project.featured ? undefined : "dark"}
-                        size="xs"
-                      >
-                        {project.highlight}
-                      </Badge>
-                    </Group>
-
-                    <Title order={3} size="h4" fw={700} mt="xs">
-                      {project.title}
-                    </Title>
-
-                    <Text size="sm" c="dimmed" style={{ lineHeight: 1.6 }}>
-                      {project.description}
-                    </Text>
-
-                    <Group gap={6} mt="xs">
-                      {project.tags.map((tag) => (
-                        <Badge
-                          key={tag}
-                          variant="outline"
-                          color="gray"
-                          size="xs"
-                          radius="xs"
-                          styles={{
-                            root: { textTransform: "none", fontWeight: 500 },
-                          }}
-                        >
-                          {tag}
-                        </Badge>
-                      ))}
-                    </Group>
-                  </Stack>
-
-                  <Group
-                    gap="xs"
-                    mt="xl"
-                    pt="sm"
-                    style={{
-                      borderTop:
-                        "1px solid var(--mantine-color-default-border)",
-                    }}
-                  >
-                    {project.githubUrl && (
-                      <Button
-                        component="a"
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        variant="light"
-                        color="indigo"
-                        size="xs"
-                        radius="md"
-                        leftSection={<IconBrandGithub size={16} />}
-                      >
-                        Source Code
-                      </Button>
-                    )}
-                    {project.experienceUrl && (
-                      <Button
-                        component="a"
-                        href={project.experienceUrl}
-                        variant="light"
-                        color="gray"
-                        size="xs"
-                        radius="md"
-                        leftSection={<IconBriefcase size={16} />}
-                      >
-                        View in Experience
-                      </Button>
-                    )}
-                    {project.liveUrl && project.liveUrl !== "#" && (
-                      <Button
-                        component="a"
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        variant="subtle"
-                        size="xs"
-                        radius="md"
-                        rightSection={<IconExternalLink size={14} />}
-                      >
-                        Live Site
-                      </Button>
-                    )}
-                    {project.codeNote && (
-                      <Badge color="tennesseeOrange" size="md" radius="md">
-                        {project.codeNote}
-                      </Badge>
-                    )}
-                  </Group>
-                </Card>
-              );
-            })}
-          </SimpleGrid>
+        <Stack gap="lg" className={classes.project}>
+          <ProjectImage
+            project={clientProject}
+            sizes="(max-width: 768px) 100vw, 530px"
+          />
+          <ProjectDetails project={clientProject} />
         </Stack>
-      </Container>
-    </Box>
+      </SimpleGrid>
+
+      <Text mt={{ base: 40, md: 56 }}>
+        I also designed and built this site with Next.js, TypeScript, and
+        Mantine.{" "}
+        <Anchor
+          href={PORTFOLIO_REPO_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={classes.link}
+        >
+          View the source on GitHub
+        </Anchor>
+      </Text>
+    </Section>
   );
 }

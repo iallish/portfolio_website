@@ -11,90 +11,69 @@ import {
   ScrollArea,
   Stack,
   Text,
-  Badge,
   ActionIcon,
-  Tooltip,
 } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import {
   IconBrandGithub,
   IconBrandLinkedin,
-  IconUserCircle,
   IconFileText,
 } from "@tabler/icons-react";
 import { ThemeToggle } from "../ThemeToggle/ThemeToggle";
-import { ResumeModal } from "../ResumeModal/ResumeModal";
+import { ResumeButton } from "../ResumeButton/ResumeButton";
 import { GITHUB_URL, LINKEDIN_URL } from "@/lib/data";
 import { useEffect, useState } from "react";
 import classes from "./Navbar.module.css";
 
 const navLinks = [
-  { link: "#about", label: "About" },
-  { link: "#skills", label: "Skills" },
   { link: "#projects", label: "Projects" },
   { link: "#experience", label: "Experience" },
+  { link: "#skills", label: "Skills" },
   { link: "#education", label: "Education" },
   { link: "#contact", label: "Contact" },
 ];
 
 export function DoubleHeader() {
   const [opened, { toggle, close }] = useDisclosure(false);
-  const [resumeOpened, { open: openResume, close: closeResume }] =
-    useDisclosure(false);
   const [activeSection, setActiveSection] = useState<string>("");
 
-  // Scroll-spy: track which section is currently visible
+  // Scroll-spy: highlight the last section whose top has passed 40% of the
+  // viewport. At the very bottom that is always the final section, which may be
+  // too short to scroll that far up.
   useEffect(() => {
-    const sectionIds = navLinks.map((l) => l.link.replace("#", ""));
+    const update = () => {
+      const line = window.innerHeight * 0.4;
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 2;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActiveSection(`#${entry.target.id}`);
-          }
+      let current = "";
+      for (const { link } of navLinks) {
+        const section = document.getElementById(link.slice(1));
+        if (!section) continue;
+        if (atBottom || section.getBoundingClientRect().top <= line) {
+          current = link;
         }
-      },
-      {
-        rootMargin: "-80px 0px -60% 0px",
-        threshold: 0,
-      },
-    );
+      }
+      setActiveSection(current);
+    };
 
-    for (const id of sectionIds) {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    }
-
-    return () => observer.disconnect();
+    const frame = requestAnimationFrame(update);
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, []);
 
   return (
-    <>
-      <ResumeModal opened={resumeOpened} onClose={closeResume} />
       <header className={classes.header}>
-        <Container size="xl" className={classes.inner}>
+        <Container size="lg" className={classes.inner}>
           {/* Brand / Logo */}
           <Anchor href="#" className={classes.brand} underline="never">
-            <Group gap={8}>
-              <IconUserCircle
-                size={24}
-                color="var(--mantine-color-tennesseeOrange-6)"
-                stroke={2.5}
-              />
-              <Text fw={700} size="lg">
-                Ian Allish
-              </Text>
-              <Badge
-                size="xs"
-                variant="light"
-                color="tennesseeOrange"
-                radius="sm"
-                visibleFrom="xs"
-              >
-                MSBA & AI
-              </Badge>
-            </Group>
+            Ian Allish
           </Anchor>
 
           {/* Desktop Nav Links */}
@@ -114,25 +93,17 @@ export function DoubleHeader() {
 
           {/* Right Action Icons & Mobile Burger */}
           <Group gap="xs">
-            <Tooltip label="View Resume" withArrow>
-              <ActionIcon
-                onClick={openResume}
-                variant="default"
-                size="lg"
-                radius="md"
-                aria-label="View Resume"
-                visibleFrom="xs"
-              >
-                <IconFileText size={20} stroke={1.75} />
-              </ActionIcon>
-            </Tooltip>
+            <ResumeButton variant="default" size="sm" visibleFrom="xs">
+              Resume
+            </ResumeButton>
 
             <ActionIcon
               component="a"
               href={GITHUB_URL}
               target="_blank"
               rel="noopener noreferrer"
-              variant="default"
+              variant="subtle"
+              color="gray"
               size="lg"
               radius="md"
               aria-label="GitHub Profile"
@@ -146,7 +117,8 @@ export function DoubleHeader() {
               href={LINKEDIN_URL}
               target="_blank"
               rel="noopener noreferrer"
-              variant="default"
+              variant="subtle"
+              color="gray"
               size="lg"
               radius="md"
               aria-label="LinkedIn Profile"
@@ -173,16 +145,7 @@ export function DoubleHeader() {
           onClose={close}
           size="75%"
           padding="md"
-          title={
-            <Group gap={8}>
-              <IconUserCircle
-                size={22}
-                color="var(--mantine-color-tennesseeOrange-6)"
-                stroke={2.5}
-              />
-              <Text fw={700}>Ian Allish</Text>
-            </Group>
-          }
+          title={<Text fw={700}>Ian Allish</Text>}
           hiddenFrom="md"
           zIndex={1000}
         >
@@ -204,12 +167,11 @@ export function DoubleHeader() {
             <Divider my="md" />
             <Stack gap="xs" px="md">
               <Button
-                onClick={() => {
-                  close();
-                  openResume();
-                }}
-                variant="light"
-                color="tennesseeOrange"
+                component="a"
+                href="/ResumeIanAllish.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={close}
                 leftSection={<IconFileText size={18} />}
                 size="sm"
                 radius="md"
@@ -222,7 +184,7 @@ export function DoubleHeader() {
                 href={LINKEDIN_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                color="tennesseeOrange"
+                variant="default"
                 leftSection={<IconBrandLinkedin size={18} />}
                 size="sm"
                 radius="md"
@@ -247,6 +209,5 @@ export function DoubleHeader() {
           </ScrollArea>
         </Drawer>
       </header>
-    </>
   );
 }
